@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@400;600;800&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-brand-teal: #20B2AA;
+  --color-brand-mint: #3EB489;
+  --color-brand-pink: #DCAE96;
+  --color-brand-salmon: #FA8072;
+  --color-brand-gray-light: #F5F5F5;
+  --color-brand-gray-dark: #E0E0E0;
+  --color-brand-navy: #0A192F;
+  --color-brand-navy-light: #112240;
+  --color-brand-navy-lighter: #233554;
+
+  --font-heading: 'Syne', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+}
+
+@layer base {
+  :root {
+    --bg-main: var(--color-brand-navy);
+    --text-main: var(--color-brand-gray-light);
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    margin: 0;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-image: linear-gradient(to right, var(--color-brand-teal), var(--color-brand-mint));
+  }
+  
+  .bg-glass {
+    background: rgba(17, 34, 64, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .blob {
+    position: absolute;
+    filter: blur(80px);
+    z-index: 0;
+    opacity: 0.5;
+    border-radius: 50%;
+    animation: moveBlob 10s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@keyframes moveBlob {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+}
